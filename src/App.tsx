@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { formatTeamCopyText, formatWinnerCopyText } from './formatTeam'
+import { formatTeamCopyText, formatWinnerCopyText, getTeamTotalScore } from './formatTeam'
 import {
   LANES,
   TEAMS,
@@ -250,6 +250,20 @@ export default function App() {
                 </div>
               )
             })}
+
+            <div className="table-footer">
+              <span className="footer-label">총합</span>
+              {TEAMS.map((team, index) => (
+                <div
+                  key={team.key}
+                  className="team-total"
+                  style={{ '--team-color': team.color } as CSSProperties}
+                >
+                  <span className="team-total-label">{index + 1}팀</span>
+                  <span className="team-total-score">{getTeamTotalScore(match, team.key)}점</span>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

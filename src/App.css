@@ -132,7 +132,7 @@ body {
 
 .subhead-cols {
   display: grid;
-  grid-template-columns: 1fr 88px 88px;
+  grid-template-columns: 1fr minmax(96px, 1fr) 88px;
   gap: 0.5rem;
   font-size: 0.7rem;
   font-weight: 600;
@@ -143,7 +143,7 @@ body {
 
 .team-cells {
   display: grid;
-  grid-template-columns: 1fr 88px 88px;
+  grid-template-columns: 1fr minmax(96px, 1fr) 88px;
   gap: 0.5rem;
   align-items: center;
   padding: 0.35rem;
@@ -162,6 +162,47 @@ body {
 
 .table-row:hover {
   background: #2a3a50;
+}
+
+.table-footer {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 680px;
+  margin-top: 0.25rem;
+  padding: 0.75rem 0.5rem 0.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.team-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--team-color) 10%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--team-color) 25%, var(--border));
+}
+
+.team-total-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--team-color);
+}
+
+.team-total-score {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .lane-badge {
